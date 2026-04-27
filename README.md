@@ -100,7 +100,7 @@ Key claims we will defend in the paper:
 
 ## Authors
 
-- Fer (Kaggle: YOUR_KAGGLE_USERNAME)
+- [Fernando Arizmendi](https://www.kaggle.com/ferariz)
 
 ---
 
@@ -111,7 +111,7 @@ If you use this code or findings, please cite:
 ```bibtex
 @inproceedings{fer2026birdclef,
   title     = {What Actually Works in BirdCLEF+ 2026: An Honest Ablation Study},
-  author    = {Fer},
+  author    = {Fernando Arizmendi},
   booktitle = {Working Notes of CLEF 2026},
   year      = {2026}
 }
