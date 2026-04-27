@@ -1,0 +1,42 @@
+# BirdCLEF+ 2026 — Base Configuration
+# All hyperparameters in one place.
+# Per-week overrides are handled in the notebooks.
+
+data:
+  sr: 32000
+  window_sec: 5
+  file_sec: 60
+  n_windows: 12
+  seed: 42
+
+cv:
+  n_folds: 5
+  split: GroupKFold
+  group_col: filename
+  min_positives: 1        # classes with fewer positives skipped in AUC
+
+perch:
+  batch_files: 16
+  io_workers: 4
+  embedding_dim: 1536
+  proxy_taxa: [Aves, Amphibia, Insecta]
+
+# Week 3 onward
+mlp_head:
+  hidden_sizes: [256, 128]
+  max_iter: 200
+  lr: 0.0005
+  alpha: 0.005            # L2 regularisation
+  early_stopping: true
+  val_fraction: 0.15
+  patience: 15
+
+# Week 4 onward
+postprocess:
+  temperature_aves: 1.0
+  temperature_texture: 1.2
+  delta_smooth_alpha: 0.0
+
+# Week 5
+ensemble:
+  weights: [0.5, 0.5]    # will be overridden by OOF optimisation
